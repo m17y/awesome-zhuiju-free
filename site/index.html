@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="免费影视资源导航：在线影视、影视 APP、网盘搜索、磁力 BT、字幕、播放器、直播源与开源项目。支持搜索、筛选与可用性状态查看。">
+  <meta name="color-scheme" content="dark light">
+  <title>追剧资源导航 · Awesome Zhuiju Free</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="topline">
+        <a class="brand" href="./" aria-label="追剧资源导航首页">
+          <span class="brand-mark" aria-hidden="true">Z</span>
+          <span class="brand-text">追剧导航<small>awesome-zhuiju-free</small></span>
+        </a>
+        <div class="hero-actions">
+          <a class="outline-link" href="https://github.com/m17y/awesome-zhuiju-free" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题"></button>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse" aria-hidden="true"></span>每日自动检测 · 社区共同维护</div>
+        <h1>把好资源，放在<span class="gradient">一页</span>。</h1>
+        <p>在线影视、影视 APP、网盘与磁力搜索、字幕、播放器、直播源和开源项目。搜一搜、筛一筛，直达你要的站点。</p>
+      </div>
+
+      <div class="stats" id="stats" aria-label="资源统计"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="搜索与筛选">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="搜索名称、简介、标签或网址…" autocomplete="off" aria-label="搜索资源">
+        </div>
+        <label class="select-wrap">
+          <span>排序</span>
+          <select id="sort" aria-label="排序方式">
+            <option value="recommended">推荐优先</option>
+            <option value="score">评分最高</option>
+            <option value="checked">最近检测</option>
+            <option value="name">名称 A-Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-block">
+        <div class="filter-label">资源分类</div>
+        <div class="chips" id="category-filters"></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="chips chips-status" id="status-filters"></div>
+        <label class="switch">
+          <input type="checkbox" id="featured-only">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span>只看精选</span>
+        </label>
+      </div>
+    </section>
+
+    <div class="results-head">
+      <span id="result-count">正在加载资源…</span>
+      <span id="data-time"></span>
+    </div>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">?</div>
+      <h2>没有找到匹配的资源</h2>
+      <p>换个关键词，或者清除筛选条件再试试。</p>
+      <button type="button" id="reset-filters" class="solid-button">重置筛选</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>本页仅做资源导航与信息聚合，不托管任何影视内容。站点的可用性与风险提示来自公开数据，访问前请自行判断并遵守当地法律法规。</p>
+      <p class="footer-links">
+        <a href="https://github.com/laoma528/awesome-zhuiju-free" target="_blank" rel="noopener noreferrer">上游项目</a>
+        <a href="https://github.com/m17y/awesome-zhuiju-free" target="_blank" rel="noopener noreferrer">本项目</a>
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <div class="detail-inner">
+      <button type="button" id="detail-close" class="detail-close icon-button" aria-label="关闭详情"></button>
+      <div id="detail-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>
