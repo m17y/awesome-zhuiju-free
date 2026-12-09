@@ -1,0 +1,8 @@
+services:
+  zhuiju-nav:
+    build: .
+    image: zhuiju-nav:latest
+    container_name: zhuiju-nav
+    ports:
+      - "8080:80"
+    restart: unless-stopped

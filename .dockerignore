@@ -1,0 +1,9 @@
+.git
+.github
+.githooks
+.gitattributes
+.gitignore
+node_modules
+blog
+docs
+*.md
